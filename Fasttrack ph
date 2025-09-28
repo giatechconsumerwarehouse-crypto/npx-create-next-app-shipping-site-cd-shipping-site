@@ -1,0 +1,76 @@
+import { useState } from "react";
+import { useRouter } from "next/router";
+
+export default function Home() {
+  const [trackingId, setTrackingId] = useState("");
+  const router = useRouter();
+
+  const handleTrack = (e) => {
+    e.preventDefault();
+    if (trackingId.trim()) {
+      router.push(`/track/${trackingId}`);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
+      <h1 className="text-3xl font-bold mb-6">📦 Giatech Shipping</h1>
+      <form onSubmit={handleTrack} className="bg-white p-6 rounded-lg shadow-md">
+        <label className="block mb-2 text-gray-700">Enter Tracking ID</label>
+        <input
+          type="text"
+          value={trackingId}
+          onChange={(e) => setTrackingId(e.target.value)}
+          className="border p-2 w-full rounded mb-4"
+          placeholder="e.g. GIA123456"
+        />
+        <button
+          type="submit"
+          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+        >
+          Track Shipment
+        </button>
+      </form>
+    </div>
+  );
+}
+
+import { useRouter } from "next/router";
+
+export default function Track() {
+  const router = useRouter();
+  const { id } = router.query;
+
+  // Mock shipping data
+  const shipments = {
+    GIA123456: {
+      status: "In Transit",
+      location: "Manila, Philippines",
+      expected: "Oct 5, 2025",
+    },
+    GIA654321: {
+      status: "Delivered",
+      location: "Cebu, Philippines",
+      expected: "Sep 25, 2025",
+    },
+  };
+
+  const shipment = shipments[id];
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
+      <h1 className="text-2xl font-bold mb-6">Tracking Result</h1>
+      {shipment ? (
+        <div className="bg-white p-6 rounded-lg shadow-md">
+          <p><strong>Tracking ID:</strong> {id}</p>
+          <p><strong>Status:</strong> {shipment.status}</p>
+          <p><strong>Current Location:</strong> {shipment.location}</p>
+          <p><strong>Expected Delivery:</strong> {shipment.expected}</p>
+        </div>
+      ) : (
+        <p className="text-red-500">❌ No shipment found for ID: {id}</p>
+      )}
+    </div>
+  ); 
+}
+   
